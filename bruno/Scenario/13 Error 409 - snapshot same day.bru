@@ -1,0 +1,22 @@
+meta {
+  name: 13 Error 409 - snapshot same day
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}/snapshots
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "date": "2026-11-22",
+    "followers": 1450
+  }
+}
+
+assert {
+  res.status: eq 409
+}

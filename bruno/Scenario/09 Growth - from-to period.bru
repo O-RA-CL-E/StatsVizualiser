@@ -1,0 +1,21 @@
+meta {
+  name: 09 Growth - from-to period
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}/growth?from=2026-11-08&to=2026-11-15
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.snapshotCount: eq 2
+  res.body.startDate: eq 2026-11-08
+  res.body.endDate: eq 2026-11-15
+  res.body.absoluteGain: eq 150
+  res.body.growthPercent: eq 13.64
+  res.body.averageDailyGain: eq 21.43
+}

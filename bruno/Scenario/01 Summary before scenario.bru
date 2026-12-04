@@ -1,0 +1,20 @@
+meta {
+  name: 01 Summary before scenario
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/stats/summary
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("baseTotalFollowers", res.body.totalFollowers);
+  bru.setVar("baseTrackedAccounts", res.body.trackedAccounts);
+}

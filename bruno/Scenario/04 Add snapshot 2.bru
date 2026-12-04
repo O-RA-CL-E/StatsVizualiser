@@ -1,0 +1,22 @@
+meta {
+  name: 04 Add snapshot 2
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}/snapshots
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "date": "2026-11-08",
+    "followers": 1100
+  }
+}
+
+assert {
+  res.status: eq 201
+}

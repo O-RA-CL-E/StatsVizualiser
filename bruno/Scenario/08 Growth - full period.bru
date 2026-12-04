@@ -1,0 +1,21 @@
+meta {
+  name: 08 Growth - full period
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}/growth
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.snapshotCount: eq 4
+  res.body.startFollowers: eq 1000
+  res.body.endFollowers: eq 1400
+  res.body.absoluteGain: eq 400
+  res.body.growthPercent: eq 40
+  res.body.averageDailyGain: eq 19.05
+}

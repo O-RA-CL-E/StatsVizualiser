@@ -1,0 +1,30 @@
+meta {
+  name: 02 Create Account
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "platform": "YOUTUBE",
+    "handle": "demo_scenario",
+    "label": "Compte scenario",
+    "url": "https://example.com/demo_scenario"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.handle: eq demo_scenario
+  res.body.latestFollowers: isNull
+}
+
+script:post-response {
+  bru.setVar("scenarioAccountId", res.body.id);
+}

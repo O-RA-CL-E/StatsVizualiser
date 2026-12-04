@@ -1,0 +1,19 @@
+meta {
+  name: 10 Growth - less than 2 snapshots
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}/growth?from=2026-11-20
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.snapshotCount: eq 1
+  res.body.absoluteGain: isNull
+  res.body.growthPercent: isNull
+  res.body.averageDailyGain: isNull
+}
