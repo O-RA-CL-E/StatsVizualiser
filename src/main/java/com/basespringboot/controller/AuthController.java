@@ -10,10 +10,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.basespringboot.business.AuthService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/auth")
+@SecurityRequirements
 @RequiredArgsConstructor
 public class AuthController {
 
