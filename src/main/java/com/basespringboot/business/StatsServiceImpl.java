@@ -9,6 +9,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.basespringboot.dto.GrowthResponse;
 import com.basespringboot.dto.StatSnapshotResponse;
+import com.basespringboot.dto.AccountResponse;
+import com.basespringboot.dto.SummaryResponse;
 
 import lombok.RequiredArgsConstructor;
 
@@ -18,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 public class StatsServiceImpl implements StatsService {
 
     private final StatSnapshotService snapshotService;
+    private final AccountService accountService;
 
     @Override
     public GrowthResponse growth(Long accountId, LocalDate from, LocalDate to) {
@@ -50,6 +53,23 @@ public class StatsServiceImpl implements StatsService {
                 growthPercent,
                 averageDailyGain
         );
+    }
+
+        @Override
+    public SummaryResponse summary() {
+        List<AccountResponse> accounts = accountService.findAll();
+
+        long totalFollowers = 0;
+        int trackedAccounts = 0;
+
+        for (AccountResponse account : accounts) {
+            if (account.latestFollowers() != null) {
+                totalFollowers += account.latestFollowers();
+                trackedAccounts++;
+            }
+        }
+
+        return new SummaryResponse(accounts.size(), trackedAccounts, totalFollowers);
     }
 
     private static double round(double value) {

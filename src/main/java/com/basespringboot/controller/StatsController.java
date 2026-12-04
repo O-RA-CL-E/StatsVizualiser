@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.basespringboot.business.StatsService;
 import com.basespringboot.dto.GrowthResponse;
+import com.basespringboot.dto.SummaryResponse;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,5 +26,10 @@ public class StatsController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         return statsService.growth(accountId, from, to);
+    }
+
+    @GetMapping("/stats/summary")
+    public SummaryResponse summary() {
+        return statsService.summary();
     }
 }
