@@ -1,0 +1,23 @@
+meta {
+  name: 12 Error 400 - snapshot in the future
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}/snapshots
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "date": "2030-01-01",
+    "followers": 2000
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.errors.date: isDefined
+}

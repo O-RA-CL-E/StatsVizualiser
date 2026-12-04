@@ -1,0 +1,15 @@
+meta {
+  name: 14 Error 404 - growth on unknown account
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/accounts/999999/growth
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

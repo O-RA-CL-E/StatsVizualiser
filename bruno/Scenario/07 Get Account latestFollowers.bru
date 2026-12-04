@@ -1,0 +1,16 @@
+meta {
+  name: 07 Get Account latestFollowers
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/accounts/{{scenarioAccountId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.latestFollowers: eq 1400
+}

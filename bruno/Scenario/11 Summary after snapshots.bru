@@ -1,0 +1,27 @@
+meta {
+  name: 11 Summary after snapshots
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/stats/summary
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("le total augmente du dernier relevé du compte (1400)", function() {
+    const base = bru.getVar("baseTotalFollowers");
+    expect(res.getBody().totalFollowers).to.equal(base + 1400);
+  });
+
+  test("un compte suivi de plus", function() {
+    const base = bru.getVar("baseTrackedAccounts");
+    expect(res.getBody().trackedAccounts).to.equal(base + 1);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: 16 Summary back to baseline
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/stats/summary
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("le total revient à sa valeur de départ (relevés supprimés en cascade)", function() {
+    expect(res.getBody().totalFollowers).to.equal(bru.getVar("baseTotalFollowers"));
+    expect(res.getBody().trackedAccounts).to.equal(bru.getVar("baseTrackedAccounts"));
+  });
+}
